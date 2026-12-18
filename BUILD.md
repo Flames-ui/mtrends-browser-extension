@@ -115,7 +115,7 @@ The build script writes the ZIP itself (no external `zip` tool) with `manifest.j
 unzip -l dist/mtrends-extension-1.4.0-opera.zip
 ```
 
-`manifest.json` is listed without any folder prefix.
+`manifest.json` is listed without any folder prefix. `unzip -t` checks the archive's integrity.
 
 If you ever need to zip an unpacked folder by hand, zip its contents, not the folder:
 
@@ -127,7 +127,7 @@ cd build/extension/opera && zip -r -X ../../../opera-manual.zip . && cd -
 
 ## 15. Reproduce a submitted package
 
-The packages are deterministic: files are sorted, timestamps are fixed and compression settings are constant, so the same source gives the same bytes on any machine.
+The packages are deterministic: files are sorted, timestamps are fixed and entries are stored without compression (deflate output varies between zlib builds), so the same source gives the same bytes on any machine and any Node.js version ≥ 22.
 
 ```sh
 git checkout v1.4.0
@@ -139,8 +139,8 @@ Compare with the published checksum. Release 1.4.0:
 
 | Package | SHA-256 |
 | --- | --- |
-| chrome, edge, brave, vivaldi | `80d2af3f40f9d53aa0676dbf248a3b8231612eb4241413f89d2e6fabfba9f4b0` |
-| opera | `711f5cf9d36ccbac916ebfa4b3bb26f9947a457e2d27ab333b5dd59a53d6555e` |
-| firefox | `579100d6a20126ea7ab0c19ef0e2fdb94a51b5219d93778d3cb1f522e0c3db0a` |
+| chrome, edge, brave, vivaldi | `86b5fb1ba55e9da0c0e03fb8e72107668161a718a39c057258f05f11ad65abed` |
+| opera | `a578718b7c237c25bb98124cbb87abda515b1014f116023282aa977808bdf6fd` |
+| firefox | `f68da3be0ae91850e7cfe52cc0062dbb1ca806293fc618423d58b927a226b648` |
 
 The same files are published at `https://mtrends.online/downloads/mtrends-extension-1.4.0-<target>.zip` with a `.sha256` next to each.
