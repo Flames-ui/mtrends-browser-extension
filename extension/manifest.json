@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "MTrends \u2013 Social Trend Intelligence",
+  "short_name": "MTrends",
+  "version": "1.4.0",
+  "description": "Rising and breaking topics for Facebook and Instagram creators, a caption checker and opt-in breaking trend alerts from MTrends.",
+  "permissions": [
+    "alarms",
+    "storage",
+    "sidePanel"
+  ],
+  "optional_permissions": [
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://mtrends.online/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MTrends \u2013 what to post next",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidebar.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src https://mtrends.online"
+  },
+  "homepage_url": "https://mtrends.online/extension-support",
+  "minimum_chrome_version": "116"
+}

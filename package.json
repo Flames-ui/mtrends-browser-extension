@@ -1,0 +1,21 @@
+{
+  "name": "mtrends-browser-extension",
+  "version": "1.4.0",
+  "private": true,
+  "description": "MTrends – Social Trend Intelligence: browser extension source (Chrome, Edge, Brave, Vivaldi, Opera, Firefox).",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "repository": { "type": "git", "url": "https://github.com/Flames-ui/mtrends-browser-extension.git" },
+  "homepage": "https://mtrends.online/extension-support",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build-extension.mjs",
+    "build:chrome": "node scripts/build-extension.mjs chrome",
+    "build:edge": "node scripts/build-extension.mjs edge",
+    "build:brave": "node scripts/build-extension.mjs brave",
+    "build:vivaldi": "node scripts/build-extension.mjs vivaldi",
+    "build:opera": "node scripts/build-extension.mjs opera",
+    "build:firefox": "node scripts/build-extension.mjs firefox"
+  }
+}
