@@ -182,7 +182,7 @@ function render() {
     link(`${SITE_URL}/extension-support`, 'Help'),
     link(`${SITE_URL}/extension-privacy`, 'Privacy'))
   const focusTab = document.activeElement?.getAttribute?.('role') === 'tab'
-  app.replaceChildren(header, nav, el('main', { role: 'tabpanel' }, view), footer)
+  app.replaceChildren(...[header, nav, el('main', { role: 'tabpanel' }, view), footer].filter(Boolean)) // the options page has no tab bar
   if (focusTab) app.querySelector('[aria-selected="true"]')?.focus()
 }
 
