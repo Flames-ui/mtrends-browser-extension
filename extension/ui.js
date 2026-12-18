@@ -147,6 +147,9 @@ function alertsView() {
   const save = async (p) => { state.prefs = sanitizePrefs(p); await ext.storage.local.set({ alertPrefs: state.prefs }); render() }
   const toggle = el('input', { type: 'checkbox', id: 'al-on', checked: state.prefs.enabled && state.perm, onchange: async (e) => {
     if (e.target.checked) {
+      // Save the choice before asking: in Opera and Chrome the permission prompt closes the toolbar popup, so code after
+      // the request may never run there. Alerts are only sent while the permission is actually granted.
+      await ext.storage.local.set({ alertPrefs: sanitizePrefs({ ...state.prefs, enabled: true }) })
       const ok = await requestNotificationPermission().catch(() => false) // the browser asks the user
       state.perm = ok
       await save({ ...state.prefs, enabled: ok })
@@ -155,7 +158,7 @@ function alertsView() {
   return el('div', {},
     el('label', { class: 'switch', for: 'al-on' }, toggle, el('span', {}, 'Breaking Trend Alerts')),
     el('p', { class: 'muted small' }, 'A desktop notification when a topic in your chosen categories is confirmed as Breaking by independent reports published in the last 6 hours. At most one alert every 30 minutes and four a day; the same topic is never announced twice. Turning this off stops alerts at once; the browser permission can also be removed in its extension settings.'),
-    state.prefs.enabled && !state.perm ? el('p', { class: 'warn' }, 'Notifications are not allowed for MTrends in this browser, so no alerts will show. Turn the switch off and on again to be asked.') : null,
+    state.prefs.enabled && !state.perm ? el('p', { class: 'warn' }, 'Notifications are not allowed for MTrends in this browser, so no alerts will show. Tick the switch to be asked again.') : null,
     el('label', { class: 'lbl' }, 'Categories (none ticked = all categories)'),
     cats.length ? el('div', { class: 'cats' }, cats.map((c) => el('label', { class: 'cat' },
       el('input', { type: 'checkbox', checked: state.prefs.categories.includes(c.id), onchange: (e) => save({ ...state.prefs, categories: e.target.checked ? [...state.prefs.categories, c.id] : state.prefs.categories.filter((x) => x !== c.id) }) }), c.label)))

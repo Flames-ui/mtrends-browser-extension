@@ -139,8 +139,8 @@ Compare with the published checksum. Release 1.4.0:
 
 | Package | SHA-256 |
 | --- | --- |
-| chrome, edge, brave, vivaldi | `ac5639fe09d80dd5c3b3ce79a52a0ab10d40c4293afee48361cd0e82bcdf8d5f` |
-| opera | `f8e8d1d9d523e7d5d6f76b13f705e3a9189f4a4f009b0f6d2859498c52d13c89` |
-| firefox | `b48f24f3c9bd850ec731ea6ccc75117ffd1435a7c03bde5c7f6a930361a5db83` |
+| chrome, edge, brave, vivaldi | `91e273c065d198468555bc428bbd9a1200c572500e764245867c77a9bb542012` |
+| opera | `81799e980f91ad0af635bfd4877aca3a3493f34427c09971a109aaab1a11ed8e` |
+| firefox | `3fc6421ffd5666a5029abc1f39f1b650253cb1cb02802b472b3b30d4ee2262f0` |
 
 The same files are published at `https://mtrends.online/downloads/mtrends-extension-1.4.0-<target>.zip` with a `.sha256` next to each.

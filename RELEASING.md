@@ -15,3 +15,9 @@
 9. In the MTrends website repository, copy the same `extension/` and `scripts/build-extension.mjs`, run its build so the website serves the identical ZIPs, and update the store links on the support page only after each listing is approved.
 
 Never commit signing keys (`.pem`), store credentials or `.env` files; `.gitignore` excludes them.
+
+## Store screenshots
+
+Genuine Opera screenshots for this release are in `store/screenshots/opera/` (800 × 600, captured from Opera 142 running the
+built `build/extension/opera` package against live mtrends.online data). Re-capture them whenever the interface changes; never
+substitute screenshots from another browser or mock-ups.
